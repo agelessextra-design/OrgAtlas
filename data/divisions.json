@@ -1,0 +1,557 @@
+[
+  {
+    "id": "FIN",
+    "name": "Finance, Revenue & Procurement",
+    "shortName": "Finance, Revenue",
+    "mission": "Steward public funds and deliver fair, timely purchasing.",
+    "seniorManagerId": "P003",
+    "divisionHeadId": "P009",
+    "supervisorIds": [
+      "P021",
+      "P022",
+      "P023",
+      "P024",
+      "P025"
+    ],
+    "primaryLocation": "Civic Center — Ledger Hall",
+    "servicePortfolio": [
+      "Budget",
+      "Accounting & Financial Reporting",
+      "Revenue & Cash Controls",
+      "Procurement Services",
+      "Grants Compliance"
+    ],
+    "systemsOfRecord": [
+      "Workday Finance",
+      "OpenGov Budget",
+      "Bonfire Procurement",
+      "CivicPay"
+    ],
+    "coreMeasures": [
+      "budget variance",
+      "days to close",
+      "purchase cycle time",
+      "reconciliation accuracy"
+    ],
+    "servicePrinciples": [
+      "Document the control before the exception",
+      "Make every public dollar traceable"
+    ],
+    "standardEscalationPath": [
+      "P009",
+      "P003",
+      "P002",
+      "P001"
+    ],
+    "publicContact": "finance.revenue@civiccanopy.gov",
+    "officeHours": "Public counter weekdays 8:30 a.m.–4:30 p.m.; fiscal deadlines use scheduled close coverage."
+  },
+  {
+    "id": "PSA",
+    "name": "People, Safety & Administration",
+    "shortName": "People, Safety",
+    "mission": "Build a supported workforce, safe operations, and dependable administration.",
+    "seniorManagerId": "P003",
+    "divisionHeadId": "P010",
+    "supervisorIds": [
+      "P026",
+      "P027",
+      "P028",
+      "P029",
+      "P030"
+    ],
+    "primaryLocation": "Civic Center — People Commons",
+    "servicePortfolio": [
+      "Human Resources Operations",
+      "Workplace Safety & Risk",
+      "Learning & Workforce Development",
+      "Records & Public Disclosure",
+      "Executive Administration"
+    ],
+    "systemsOfRecord": [
+      "Workday HCM",
+      "Origami Risk",
+      "LearnHub",
+      "Laserfiche"
+    ],
+    "coreMeasures": [
+      "vacancy days",
+      "training completion",
+      "recordable incident rate",
+      "records response timeliness"
+    ],
+    "servicePrinciples": [
+      "Protect dignity and confidentiality",
+      "Use fair process, not informal promises"
+    ],
+    "standardEscalationPath": [
+      "P010",
+      "P003",
+      "P002",
+      "P001"
+    ],
+    "publicContact": "people.safety@civiccanopy.gov",
+    "officeHours": "Office weekdays 8:30 a.m.–5 p.m.; confidential and safety intake follows established on-call procedures."
+  },
+  {
+    "id": "PRE",
+    "name": "Planning, GIS & Real Estate",
+    "shortName": "Planning, GIS",
+    "mission": "Turn community needs and land intelligence into equitable park plans.",
+    "seniorManagerId": "P004",
+    "divisionHeadId": "P011",
+    "supervisorIds": [
+      "P031",
+      "P032",
+      "P033",
+      "P034",
+      "P035"
+    ],
+    "primaryLocation": "Civic Center — Map Room",
+    "servicePortfolio": [
+      "Long-Range Park Planning",
+      "GIS & Spatial Data",
+      "Real Estate & Acquisitions",
+      "Development Review & Permits",
+      "Park Impact Fees"
+    ],
+    "systemsOfRecord": [
+      "ArcGIS Online",
+      "Accela",
+      "Landfolio",
+      "Procurify"
+    ],
+    "coreMeasures": [
+      "milestone reliability",
+      "GIS freshness",
+      "permit turnaround",
+      "acreage protected"
+    ],
+    "servicePrinciples": [
+      "Make location evidence visible",
+      "Test long-term impacts before commitment"
+    ],
+    "standardEscalationPath": [
+      "P011",
+      "P004",
+      "P002",
+      "P001"
+    ],
+    "publicContact": "planning.gis@civiccanopy.gov",
+    "officeHours": "Planning counter weekdays 9 a.m.–4 p.m.; field appointments and hearings follow published schedules."
+  },
+  {
+    "id": "CAP",
+    "name": "Capital Development & Project Delivery",
+    "shortName": "Capital Development",
+    "mission": "Deliver durable, accessible improvements with transparent controls.",
+    "seniorManagerId": "P004",
+    "divisionHeadId": "P012",
+    "supervisorIds": [
+      "P036",
+      "P037",
+      "P038",
+      "P039",
+      "P040"
+    ],
+    "primaryLocation": "Project Delivery Center",
+    "servicePortfolio": [
+      "Capital Program Controls",
+      "Architecture & Design",
+      "Construction Management",
+      "Accessibility & Public Art",
+      "Project Closeout & Warranty"
+    ],
+    "systemsOfRecord": [
+      "e-Builder",
+      "Bluebeam",
+      "Smartsheet",
+      "ArcGIS Online"
+    ],
+    "coreMeasures": [
+      "on-time delivery",
+      "on-budget delivery",
+      "change-order rate",
+      "closeout days"
+    ],
+    "servicePrinciples": [
+      "Decide at documented design gates",
+      "Close the record as carefully as the project"
+    ],
+    "standardEscalationPath": [
+      "P012",
+      "P004",
+      "P002",
+      "P001"
+    ],
+    "publicContact": "capital.development@civiccanopy.gov",
+    "officeHours": "Project office weekdays 8 a.m.–5 p.m.; active construction issues use the assigned project contact."
+  },
+  {
+    "id": "PMF",
+    "name": "Parks Maintenance, Forestry & Trades",
+    "shortName": "Parks Maintenance, Forestry",
+    "mission": "Keep parks safe, welcoming, resilient, and cared for.",
+    "seniorManagerId": "P005",
+    "divisionHeadId": "P013",
+    "supervisorIds": [
+      "P041",
+      "P042",
+      "P043",
+      "P044",
+      "P045"
+    ],
+    "primaryLocation": "Greenworks Operations Campus",
+    "servicePortfolio": [
+      "North District Maintenance",
+      "South District Maintenance",
+      "Urban Forestry",
+      "Horticulture & Irrigation",
+      "Skilled Trades & Fleet"
+    ],
+    "systemsOfRecord": [
+      "Cityworks",
+      "TreePlotter",
+      "Fleetio",
+      "WeatherOps"
+    ],
+    "coreMeasures": [
+      "work orders on time",
+      "tree survival",
+      "preventive maintenance",
+      "park condition"
+    ],
+    "servicePrinciples": [
+      "Inspect conditions where the work occurs",
+      "Restore service safely and record the repair"
+    ],
+    "standardEscalationPath": [
+      "P013",
+      "P005",
+      "P002",
+      "P001"
+    ],
+    "publicContact": "parks.maintenance.forestry@civiccanopy.gov",
+    "officeHours": "Dispatch operates daily with seasonal and storm coverage under the adopted duty roster."
+  },
+  {
+    "id": "NRT",
+    "name": "Natural Resources, Trails & Open Space",
+    "shortName": "Natural Resources, Trails",
+    "mission": "Protect habitat and connect people to nature responsibly.",
+    "seniorManagerId": "P005",
+    "divisionHeadId": "P014",
+    "supervisorIds": [
+      "P046",
+      "P047",
+      "P048",
+      "P049",
+      "P050"
+    ],
+    "primaryLocation": "Riverbend Field Station",
+    "servicePortfolio": [
+      "Habitat Restoration",
+      "Trails Stewardship",
+      "Open Space Rangers",
+      "Environmental Education",
+      "Volunteer Stewardship"
+    ],
+    "systemsOfRecord": [
+      "ArcGIS Field Maps",
+      "iNaturalist Projects",
+      "Cityworks",
+      "Ranger Incident Log"
+    ],
+    "coreMeasures": [
+      "habitat restored",
+      "trail availability",
+      "incidents resolved",
+      "volunteer hours"
+    ],
+    "servicePrinciples": [
+      "Protect habitat while enabling responsible access",
+      "Let field evidence shape stewardship"
+    ],
+    "standardEscalationPath": [
+      "P014",
+      "P005",
+      "P002",
+      "P001"
+    ],
+    "publicContact": "natural.resources.trails@civiccanopy.gov",
+    "officeHours": "Visitor-facing work includes evenings and weekends; duty coverage follows ranger and stewardship rosters."
+  },
+  {
+    "id": "CRI",
+    "name": "Community Recreation & Inclusive Services",
+    "shortName": "Community Recreation",
+    "mission": "Create accessible recreation and belonging across communities.",
+    "seniorManagerId": "P006",
+    "divisionHeadId": "P015",
+    "supervisorIds": [
+      "P051",
+      "P052",
+      "P053",
+      "P054",
+      "P055"
+    ],
+    "primaryLocation": "Juniper Community Center",
+    "servicePortfolio": [
+      "Community Center Operations",
+      "Inclusive Recreation",
+      "Youth & Teen Programs",
+      "Older Adult Services",
+      "Arts & Cultural Programs"
+    ],
+    "systemsOfRecord": [
+      "ActiveNet",
+      "Amilia",
+      "RecTrac",
+      "LanguageLink"
+    ],
+    "coreMeasures": [
+      "program fill",
+      "participant retention",
+      "accommodation fulfillment",
+      "scholarship access"
+    ],
+    "servicePrinciples": [
+      "Design participation with people, not merely for them",
+      "Remove barriers without singling people out"
+    ],
+    "standardEscalationPath": [
+      "P015",
+      "P006",
+      "P002",
+      "P001"
+    ],
+    "publicContact": "community.recreation@civiccanopy.gov",
+    "officeHours": "Centers operate on published program schedules, including evenings and weekends; managers rotate continuity duty."
+  },
+  {
+    "id": "AAS",
+    "name": "Aquatics, Athletics & Sports Facilities",
+    "shortName": "Aquatics, Athletics",
+    "mission": "Provide safe, fair, high-quality aquatic and athletic experiences.",
+    "seniorManagerId": "P006",
+    "divisionHeadId": "P016",
+    "supervisorIds": [
+      "P056",
+      "P057",
+      "P058",
+      "P059"
+    ],
+    "primaryLocation": "Northstar Sports Complex",
+    "servicePortfolio": [
+      "Aquatics Operations",
+      "Athletic Leagues",
+      "Sports Field Operations",
+      "Tournaments & Rentals",
+      "Officials & Sports Safety"
+    ],
+    "systemsOfRecord": [
+      "DigiQuatics",
+      "TeamSideline",
+      "Musco Control-Link",
+      "WeatherOps"
+    ],
+    "coreMeasures": [
+      "lifeguard coverage",
+      "field availability",
+      "league satisfaction",
+      "safety audit"
+    ],
+    "servicePrinciples": [
+      "Readiness comes before opening",
+      "Apply play and rental rules consistently"
+    ],
+    "standardEscalationPath": [
+      "P016",
+      "P006",
+      "P002",
+      "P001"
+    ],
+    "publicContact": "aquatics.athletics@civiccanopy.gov",
+    "officeHours": "Pools and fields follow seasonal calendars; opening and after-hours coverage uses site operating plans."
+  },
+  {
+    "id": "FAM",
+    "name": "Facility Operations & Asset Management",
+    "shortName": "Facility Operations",
+    "mission": "Operate reliable, efficient facilities through lifecycle stewardship.",
+    "seniorManagerId": "P007",
+    "divisionHeadId": "P017",
+    "supervisorIds": [
+      "P060",
+      "P061",
+      "P062",
+      "P063"
+    ],
+    "primaryLocation": "Civic Canopy Service Center",
+    "servicePortfolio": [
+      "Custodial Services",
+      "Building Systems",
+      "Energy & Sustainability",
+      "Facility Security"
+    ],
+    "systemsOfRecord": [
+      "Cityworks",
+      "AssetWorks",
+      "Building Automation System",
+      "EnergyCAP"
+    ],
+    "coreMeasures": [
+      "facility uptime",
+      "preventive maintenance",
+      "energy intensity",
+      "custodial quality"
+    ],
+    "servicePrinciples": [
+      "Keep buildings dependable behind the scenes",
+      "Coordinate asset and occupant decisions"
+    ],
+    "standardEscalationPath": [
+      "P017",
+      "P007",
+      "P002",
+      "P001"
+    ],
+    "publicContact": "facility.operations@civiccanopy.gov",
+    "officeHours": "Public office weekdays 8 a.m.–5 p.m.; building and security continuity uses the established facilities duty channel."
+  },
+  {
+    "id": "EEV",
+    "name": "Enterprise Venues, Events & Partnerships",
+    "shortName": "Enterprise Venues, Events",
+    "mission": "Generate public value through venues, events, and partnerships.",
+    "seniorManagerId": "P007",
+    "divisionHeadId": "P018",
+    "supervisorIds": [
+      "P064",
+      "P065",
+      "P066",
+      "P067"
+    ],
+    "primaryLocation": "Harborlight Events Pavilion",
+    "servicePortfolio": [
+      "Venue Operations",
+      "Special Events",
+      "Concessions & Merchandising",
+      "Sponsorships & Partnerships"
+    ],
+    "systemsOfRecord": [
+      "Momentus",
+      "Social Tables",
+      "CivicPay",
+      "DocuSign"
+    ],
+    "coreMeasures": [
+      "net earned revenue",
+      "event satisfaction",
+      "contract compliance",
+      "partner value"
+    ],
+    "servicePrinciples": [
+      "One event plan, many accountable owners",
+      "Protect public value in every partnership"
+    ],
+    "standardEscalationPath": [
+      "P018",
+      "P007",
+      "P002",
+      "P001"
+    ],
+    "publicContact": "enterprise.venues.events@civiccanopy.gov",
+    "officeHours": "Office weekdays 9 a.m.–5 p.m.; event operations follow booked load-in, performance, and strike schedules."
+  },
+  {
+    "id": "CCE",
+    "name": "Communications, Customer Experience & Engagement",
+    "shortName": "Communications, Customer Experience",
+    "mission": "Make information clear, service responsive, and participation meaningful.",
+    "seniorManagerId": "P008",
+    "divisionHeadId": "P019",
+    "supervisorIds": [
+      "P068",
+      "P069",
+      "P070",
+      "P071"
+    ],
+    "primaryLocation": "Civic Center — Welcome Studio",
+    "servicePortfolio": [
+      "Media & Public Information",
+      "Customer Service & 311",
+      "Community Engagement",
+      "Digital Content & Brand"
+    ],
+    "systemsOfRecord": [
+      "Granicus",
+      "Sprout Social",
+      "GovDelivery",
+      "Salesforce Service Cloud"
+    ],
+    "coreMeasures": [
+      "first response",
+      "case resolution",
+      "engagement reach",
+      "plain-language compliance"
+    ],
+    "servicePrinciples": [
+      "Answer in plain language and close the loop",
+      "Separate verified information from assumption"
+    ],
+    "standardEscalationPath": [
+      "P019",
+      "P008",
+      "P002",
+      "P001"
+    ],
+    "publicContact": "communications.customer.experience@civiccanopy.gov",
+    "officeHours": "Resident channels are monitored on published service hours; urgent authorized updates follow the communications duty roster."
+  },
+  {
+    "id": "TDP",
+    "name": "Technology, Data & Performance",
+    "shortName": "Technology, Data",
+    "mission": "Make trustworthy data, useful technology, and improvement routine.",
+    "seniorManagerId": "P008",
+    "divisionHeadId": "P020",
+    "supervisorIds": [
+      "P072",
+      "P073",
+      "P074",
+      "P075"
+    ],
+    "primaryLocation": "Innovation Annex",
+    "servicePortfolio": [
+      "Business Systems",
+      "Data Governance & Analytics",
+      "Cybersecurity & Service Desk",
+      "Performance & Process Improvement"
+    ],
+    "systemsOfRecord": [
+      "Microsoft Power Platform",
+      "Power BI",
+      "ServiceNow",
+      "Snowflake"
+    ],
+    "coreMeasures": [
+      "system availability",
+      "data quality",
+      "dashboard adoption",
+      "improvement benefits"
+    ],
+    "servicePrinciples": [
+      "Secure the service and preserve evidence",
+      "Use data definitions people can audit"
+    ],
+    "standardEscalationPath": [
+      "P020",
+      "P008",
+      "P002",
+      "P001"
+    ],
+    "publicContact": "technology.data@civiccanopy.gov",
+    "officeHours": "Service desk weekdays 7 a.m.–6 p.m.; critical-system continuity follows the documented technology on-call plan."
+  }
+]

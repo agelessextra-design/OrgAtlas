@@ -1,0 +1,379 @@
+
+> civic-canopy@0.0.0 test
+> vitest run --no-color
+
+
+ RUN  v4.1.10 /Users/Hermes/parks-admin-toolkit-research/civic-canopy
+
+ ❯ |domain| packages/domain/test/routing.test.ts (2 tests | 2 failed) 2ms
+     × ranks core responsibility evidence above incidental terms and explains the match 1ms
+     × returns an explicit no-strong-match fallback instead of inventing certainty 0ms
+ ❯ |domain| packages/domain/test/normalize-search.test.ts (3 tests | 3 failed) 3ms
+     × folds diacritics, punctuation, case, and repeated whitespace deterministically 1ms
+     × finds a person by normalized responsibility keyword 1ms
+     × uses normalized name order as a stable tie-break 0ms
+ ❯ |domain| packages/domain/test/data/canonical-data.test.ts (1 test | 1 failed) 7ms
+     × validates the exact 75-person tier distribution and hierarchy 6ms
+ ❯ |contracts| packages/contracts/test/person-schema.test.ts (2 tests | 2 failed) 9ms
+     × accepts every field in the actual people.json person shape 6ms
+     × accepts the complete canonical people, divisions, and scenarios dataset 3ms
+ ❯ |api| apps/api/test/api.test.ts (6 tests | 6 failed) 49ms
+     × GET /api/v1/health reports readiness without exposing staff data 40ms
+     × GET /api/v1/people searches and returns a stable collection envelope 1ms
+     × GET /api/v1/people/:id returns the complete rich public profile 1ms
+     × POST /api/v1/routing returns ranked, explainable route-v1 results 4ms
+     × GET /api/v1/scenarios returns practice summaries without a hidden winner 1ms
+     × GET /api/v1/scenarios/:id returns one practice case 1ms
+ ❯ |web| apps/web/src/app/App.test.tsx (4 tests | 4 failed) 49ms
+     × shows the Civic Canopy navigation and synthetic-data disclosure on every route 40ms
+     × renders an accessible routing composer at /routing 2ms
+     × renders a rich person profile at /people/:id 2ms
+     × prefills the routing desk from a practice scenario without choosing a winner 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |contracts| packages/contracts/test/person-schema.test.ts > canonical rich person contract > accepts every field in the actual people.json person shape
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/contracts/test/person-schema.test.ts:17:28
+     15|     const result = PersonSchema.safeParse(people[0]);
+     16|
+     17|     expect(result.success).toBe(true);
+       |                            ^
+     18|   });
+     19|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  |contracts| packages/contracts/test/person-schema.test.ts > canonical rich person contract > accepts the complete canonical people, divisions, and scenarios dataset
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/contracts/test/person-schema.test.ts:27:54
+     25|     };
+     26|
+     27|     expect(DatasetSchema.safeParse(dataset).success).toBe(true);
+       |                                                      ^
+     28|   });
+     29| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  |api| apps/api/test/api.test.ts > Civic Canopy API contract > GET /api/v1/health reports readiness without exposing staff data
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ apps/api/test/api.test.ts:18:33
+     16|     const response = await inject({ method: 'GET', url: '/api/v1/healt…
+     17|
+     18|     expect(response.statusCode).toBe(200);
+       |                                 ^
+     19|     expect(response.json()).toMatchObject({ status: 'ok' });
+     20|     expect(response.body).not.toContain('email');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  |api| apps/api/test/api.test.ts > Civic Canopy API contract > GET /api/v1/people searches and returns a stable collection envelope
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ apps/api/test/api.test.ts:26:33
+     24|     const response = await inject({ method: 'GET', url: '/api/v1/peopl…
+     25|
+     26|     expect(response.statusCode).toBe(200);
+       |                                 ^
+     27|     expect(response.json()).toMatchObject({
+     28|       data: [{ id: 'P024', title: 'Procurement Services Supervisor' }],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  |api| apps/api/test/api.test.ts > Civic Canopy API contract > GET /api/v1/people/:id returns the complete rich public profile
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ apps/api/test/api.test.ts:36:33
+     34|     const response = await inject({ method: 'GET', url: '/api/v1/peopl…
+     35|
+     36|     expect(response.statusCode).toBe(200);
+       |                                 ^
+     37|     expect(response.json().data).toMatchObject({
+     38|       id: 'P001',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  |api| apps/api/test/api.test.ts > Civic Canopy API contract > POST /api/v1/routing returns ranked, explainable route-v1 results
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ apps/api/test/api.test.ts:54:33
+     52|     });
+     53|
+     54|     expect(response.statusCode).toBe(200);
+       |                                 ^
+     55|     expect(response.json()).toMatchObject({
+     56|       data: { recommendations: [{ person: { id: 'P023' }, rank: 1 }] },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  |api| apps/api/test/api.test.ts > Civic Canopy API contract > GET /api/v1/scenarios returns practice summaries without a hidden winner
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ apps/api/test/api.test.ts:64:33
+     62|     const response = await inject({ method: 'GET', url: '/api/v1/scena…
+     63|
+     64|     expect(response.statusCode).toBe(200);
+       |                                 ^
+     65|     const body = response.json();
+     66|     expect(body.data).toHaveLength(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  |api| apps/api/test/api.test.ts > Civic Canopy API contract > GET /api/v1/scenarios/:id returns one practice case
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ apps/api/test/api.test.ts:73:33
+     71|     const response = await inject({ method: 'GET', url: '/api/v1/scena…
+     72|
+     73|     expect(response.statusCode).toBe(200);
+       |                                 ^
+     74|     expect(response.json().data).toMatchObject({ id: 'S001', title: 'Y…
+     75|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  |domain| packages/domain/test/normalize-search.test.ts > normalization > folds diacritics, punctuation, case, and repeated whitespace deterministically
+Error: Not implemented: RED phase placeholder
+ ❯ notImplemented packages/domain/src/index.ts:13:9
+     11|
+     12| const notImplemented = (): never => {
+     13|   throw new Error('Not implemented: RED phase placeholder');
+       |         ^
+     14| };
+     15|
+ ❯ normalizeText packages/domain/src/index.ts:17:58
+ ❯ packages/domain/test/normalize-search.test.ts:29:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  |domain| packages/domain/test/normalize-search.test.ts > people search > finds a person by normalized responsibility keyword
+Error: Not implemented: RED phase placeholder
+ ❯ notImplemented packages/domain/src/index.ts:13:9
+     11|
+     12| const notImplemented = (): never => {
+     13|   throw new Error('Not implemented: RED phase placeholder');
+       |         ^
+     14| };
+     15|
+ ❯ searchPeople packages/domain/src/index.ts:21:35
+ ❯ packages/domain/test/normalize-search.test.ts:35:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  |domain| packages/domain/test/normalize-search.test.ts > people search > uses normalized name order as a stable tie-break
+Error: Not implemented: RED phase placeholder
+ ❯ notImplemented packages/domain/src/index.ts:13:9
+     11|
+     12| const notImplemented = (): never => {
+     13|   throw new Error('Not implemented: RED phase placeholder');
+       |         ^
+     14| };
+     15|
+ ❯ searchPeople packages/domain/src/index.ts:21:35
+ ❯ packages/domain/test/normalize-search.test.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+ FAIL  |domain| packages/domain/test/routing.test.ts > deterministic routing > ranks core responsibility evidence above incidental terms and explains the match
+Error: Not implemented: RED phase placeholder
+ ❯ notImplemented packages/domain/src/index.ts:13:9
+     11|
+     12| const notImplemented = (): never => {
+     13|   throw new Error('Not implemented: RED phase placeholder');
+       |         ^
+     14| };
+     15|
+ ❯ routeRequest packages/domain/src/index.ts:26:15
+ ❯ packages/domain/test/routing.test.ts:29:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+
+ FAIL  |domain| packages/domain/test/routing.test.ts > deterministic routing > returns an explicit no-strong-match fallback instead of inventing certainty
+Error: Not implemented: RED phase placeholder
+ ❯ notImplemented packages/domain/src/index.ts:13:9
+     11|
+     12| const notImplemented = (): never => {
+     13|   throw new Error('Not implemented: RED phase placeholder');
+       |         ^
+     14| };
+     15|
+ ❯ routeRequest packages/domain/src/index.ts:26:15
+ ❯ packages/domain/test/routing.test.ts:49:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+
+ FAIL  |domain| packages/domain/test/data/canonical-data.test.ts > canonical data invariants > validates the exact 75-person tier distribution and hierarchy
+AssertionError: expected [Function] to not throw an error but 'Error: Not implemented: RED phase pla…' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"Error: Not implemented: RED phase placeholder"
+
+ ❯ packages/domain/test/data/canonical-data.test.ts:44:12
+     42|     expect(() => {
+     43|       validateDataset(dataset);
+     44|     }).not.toThrow();
+       |            ^
+     45|   });
+     46| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/18]⎯
+
+ FAIL  |web| apps/web/src/app/App.test.tsx > application shell and routes > shows the Civic Canopy navigation and synthetic-data disclosure on every route
+TestingLibraryElementError: Unable to find an accessible element with the role "navigation" and name `/primary/i`
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ apps/web/src/app/App.test.tsx:10:19
+      8|     render(<App initialEntries={['/routing']} />);
+      9|
+     10|     expect(screen.getByRole('navigation', { name: /primary/i })).toBeI…
+       |                   ^
+     11|     expect(screen.getByText('Synthetic demo data')).toBeInTheDocument(…
+     12|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/18]⎯
+
+ FAIL  |web| apps/web/src/app/App.test.tsx > application shell and routes > renders an accessible routing composer at /routing
+TestingLibraryElementError: Unable to find an accessible element with the role "textbox" and name "What needs to be routed?"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+  <div />
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ apps/web/src/app/App.test.tsx:17:19
+     15|     render(<App initialEntries={['/routing']} />);
+     16|
+     17|     expect(screen.getByRole('textbox', { name: 'What needs to be route…
+       |                   ^
+     18|     expect(screen.getByRole('button', { name: /route request/i })).toB…
+     19|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/18]⎯
+
+ FAIL  |web| apps/web/src/app/App.test.tsx > application shell and routes > renders a rich person profile at /people/:id
+TestingLibraryElementError: Unable to find an accessible element with the role "heading" and name "Willow Parks"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+  <div />
+  <div />
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ apps/web/src/app/App.test.tsx:24:19
+     22|     render(<App initialEntries={['/people/P001']} />);
+     23|
+     24|     expect(screen.getByRole('heading', { name: 'Willow Parks' })).toBe…
+       |                   ^
+     25|     expect(screen.getByRole('heading', { name: /decision authority/i }…
+     26|     expect(screen.getByRole('heading', { name: /supervisor chain/i }))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/18]⎯
+
+ FAIL  |web| apps/web/src/app/App.test.tsx > application shell and routes > prefills the routing desk from a practice scenario without choosing a winner
+TestingLibraryElementError: Unable to find an accessible element with the role "link" and name `/year-end purchase request/i`
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+  <div />
+  <div />
+  <div />
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ apps/web/src/app/App.test.tsx:33:29
+     31|     render(<App initialEntries={['/practice']} />);
+     32|
+     33|     await user.click(screen.getByRole('link', { name: /year-end purcha…
+       |                             ^
+     34|
+     35|     expect(screen.getByRole('textbox', { name: 'What needs to be route…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/18]⎯
+
+
+ Test Files  6 failed (6)
+      Tests  18 failed (18)
+   Start at  07:03:40
+   Duration  403ms (transform 71ms, setup 29ms, import 166ms, tests 119ms, environment 228ms)
+

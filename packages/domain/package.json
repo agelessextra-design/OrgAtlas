@@ -1,0 +1,10 @@
+{
+  "name": "@civic-canopy/domain",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@civic-canopy/contracts": "0.0.0"
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "timestamp": "2026-07-25T01:49:16.302Z",
+  "configuration": {
+    "baseUrl": "http://127.0.0.1:4173",
+    "profile": "release",
+    "concurrency": 20,
+    "durationSeconds": 30,
+    "warmupSeconds": 10,
+    "timeoutMs": 5000,
+    "seed": 20260724
+  },
+  "trafficMixPercent": {
+    "peopleSearch": 35,
+    "personDetail": 20,
+    "orgAndDivisions": 15,
+    "routing": 25,
+    "scenariosAndHealth": 5
+  },
+  "environment": {
+    "nodeVersion": "v22.23.0",
+    "commit": "unavailable",
+    "datasetDigest": "sha256:11944f671caded669cbb618e60e261f5af65865f1a48b188b8fb288be3053379"
+  },
+  "metrics": {
+    "requests": 22631,
+    "successfulRequests": 22631,
+    "failedRequests": 0,
+    "elapsedSeconds": 30.024,
+    "throughputRps": 753.771,
+    "latency": {
+      "count": 22631,
+      "p50Ms": 24.684,
+      "p95Ms": 51.73,
+      "p99Ms": 61.677,
+      "maxMs": 78.228
+    },
+    "statusCounts": {
+      "200": 22631
+    },
+    "errorCounts": {},
+    "observedTrafficMix": {
+      "peopleSearch": {
+        "requests": 7920,
+        "percent": 34.996
+      },
+      "scenariosAndHealth": {
+        "requests": 1132,
+        "percent": 5.002
+      },
+      "orgAndDivisions": {
+        "requests": 3395,
+        "percent": 15.002
+      },
+      "personDetail": {
+        "requests": 4529,
+        "percent": 20.012
+      },
+      "routing": {
+        "requests": 5655,
+        "percent": 24.988
+      }
+    },
+    "perEndpoint": {
+      "GET /api/v1/divisions": {
+        "count": 905,
+        "p50Ms": 24.22,
+        "p95Ms": 38.377,
+        "p99Ms": 62.147,
+        "maxMs": 64.109,
+        "requests": 905,
+        "errors": 0,
+        "throughputRps": 30.143
+      },
+      "GET /api/v1/divisions/:id": {
+        "count": 678,
+        "p50Ms": 25.134,
+        "p95Ms": 54.492,
+        "p99Ms": 62.717,
+        "maxMs": 77.396,
+        "requests": 678,
+        "errors": 0,
+        "throughputRps": 22.582
+      },
+      "GET /api/v1/health": {
+        "count": 226,
+        "p50Ms": 24.803,
+        "p95Ms": 30.505,
+        "p99Ms": 32.929,
+        "maxMs": 38.544,
+        "requests": 226,
+        "errors": 0,
+        "throughputRps": 7.527
+      },
+      "GET /api/v1/org": {
+        "count": 906,
+        "p50Ms": 25.722,
+        "p95Ms": 55.679,
+        "p99Ms": 62.723,
+        "maxMs": 69.885,
+        "requests": 906,
+        "errors": 0,
+        "throughputRps": 30.176
+      },
+      "GET /api/v1/org/:id": {
+        "count": 906,
+        "p50Ms": 23.526,
+        "p95Ms": 50.73,
+        "p99Ms": 55.753,
+        "maxMs": 68.612,
+        "requests": 906,
+        "errors": 0,
+        "throughputRps": 30.176
+      },
+      "GET /api/v1/people (search)": {
+        "count": 7920,
+        "p50Ms": 22.13,
+        "p95Ms": 48.074,
+        "p99Ms": 60.131,
+        "maxMs": 78.228,
+        "requests": 7920,
+        "errors": 0,
+        "throughputRps": 263.791
+      },
+      "GET /api/v1/people/:id": {
+        "count": 4529,
+        "p50Ms": 24.675,
+        "p95Ms": 50.24,
+        "p99Ms": 60.957,
+        "maxMs": 75.139,
+        "requests": 4529,
+        "errors": 0,
+        "throughputRps": 150.847
+      },
+      "GET /api/v1/scenarios": {
+        "count": 452,
+        "p50Ms": 20.168,
+        "p95Ms": 45.828,
+        "p99Ms": 50.983,
+        "maxMs": 65.949,
+        "requests": 452,
+        "errors": 0,
+        "throughputRps": 15.055
+      },
+      "POST /api/v1/routing": {
+        "count": 5655,
+        "p50Ms": 25.704,
+        "p95Ms": 54.515,
+        "p99Ms": 62.161,
+        "maxMs": 77.441,
+        "requests": 5655,
+        "errors": 0,
+        "throughputRps": 188.351
+      },
+      "POST /api/v1/scenarios/:id/reveal": {
+        "count": 454,
+        "p50Ms": 27.306,
+        "p95Ms": 61.543,
+        "p99Ms": 63.218,
+        "maxMs": 64.816,
+        "requests": 454,
+        "errors": 0,
+        "throughputRps": 15.121
+      }
+    },
+    "targetProcessRss": {
+      "before": {
+        "available": true,
+        "rssBytes": 157892608,
+        "rssMiB": 150.578
+      },
+      "after": {
+        "available": true,
+        "rssBytes": 157351936,
+        "rssMiB": 150.063
+      }
+    },
+    "targetEventLoopDelay": {
+      "available": true,
+      "p95Ms": 27.427
+    },
+    "gate": {
+      "profile": "release",
+      "passed": true,
+      "status": "passed",
+      "rules": [
+        {
+          "name": "aggregate p95 latency",
+          "actual": 51.73,
+          "operator": "<",
+          "threshold": 250,
+          "unit": "ms",
+          "required": true,
+          "evaluated": true,
+          "pass": true
+        },
+        {
+          "name": "aggregate p99 latency",
+          "actual": 61.677,
+          "operator": "<",
+          "threshold": 750,
+          "unit": "ms",
+          "required": true,
+          "evaluated": true,
+          "pass": true
+        },
+        {
+          "name": "request errors",
+          "actual": 0,
+          "operator": "===",
+          "threshold": 0,
+          "unit": "count",
+          "required": true,
+          "evaluated": true,
+          "pass": true
+        },
+        {
+          "name": "aggregate throughput",
+          "actual": 753.771,
+          "operator": ">=",
+          "threshold": 200,
+          "unit": "requests/second",
+          "required": true,
+          "evaluated": true,
+          "pass": true
+        },
+        {
+          "name": "worst endpoint p95 latency",
+          "actual": 61.543,
+          "operator": "<",
+          "threshold": 500,
+          "unit": "ms",
+          "required": true,
+          "evaluated": true,
+          "pass": true
+        },
+        {
+          "name": "target process RSS after run",
+          "actual": 150.063,
+          "operator": "<",
+          "threshold": 256,
+          "unit": "MiB",
+          "required": true,
+          "evaluated": true,
+          "pass": true
+        },
+        {
+          "name": "target event-loop delay p95",
+          "actual": 27.427,
+          "operator": "<",
+          "threshold": 50,
+          "unit": "ms",
+          "required": true,
+          "evaluated": true,
+          "pass": true
+        }
+      ],
+      "failedRules": [],
+      "unavailableRequiredRules": []
+    }
+  }
+}
