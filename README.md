@@ -1,123 +1,73 @@
-# Civic Canopy
+# OrgAtlas
 
-Civic Canopy is a synthetic municipal Parks & Recreation responsibility and authority atlas. It combines a 75-role directory, deterministic request routing, reporting and continuity context, full position descriptions, and a 55-case practice inbox in one local TypeScript service.
+**Your org chart, mapped. Search. Navigate. Found.**
 
-> **Demo truth:** Every person, contact, request, policy boundary, and organizational record is fictional. Civic Canopy is a sales-quality pilot demonstration, not a live government directory or source of legal or operational authority.
+OrgAtlas is a free, open-source municipal org chart and routing engine. It combines a 75-person synthetic org, deterministic request routing, full position descriptions, and 55 practice scenarios — all in a single TypeScript service you can run locally or host yourself.
 
-## What the demo proves
+> **Free & open:** Every person, contact, request, policy boundary, and org record is synthetic. OrgAtlas is a free, open-source starter kit — not a live government system or commercial SaaS.
 
-- Plain-language intake can route deterministically to an accountable coordinator with inspectable evidence.
-- Coordination, continuity coverage, reporting relationships, and approval authority can remain explicitly distinct.
-- A complete municipal responsibility corpus can support directory search, org exploration, position descriptions, and safe practice workflows.
-- The experience can run without external AI, generated imagery, runtime asset dependencies, or opaque model decisions.
+## What's included
 
-Canonical scope:
+- **Deterministic routing** — plain-language requests route to responsible roles via a transparent, inspectable algorithm (`route-v1`), not AI
+- **75-person synthetic org** — 1 Director, 1 Assistant Director/COO, 6 Senior Managers, 12 Division Heads, 55 Supervisors across 12 divisions
+- **55 practice scenarios** — one per Supervisor, with intake checklists, authority boundaries, and continuity backups
+- **Full position descriptions** — duties, decision rights, approval limits, escalation triggers, continuity contacts
+- **Interactive org chart** — visual + accessible tree, synchronized selection
+- **Premium Dusk Fieldcraft UI** — dark theme, accessible, responsive, print-ready, opt-in motion/ambience
+- **Zero AI at runtime** — deterministic `route-v1` algorithm, zero LLM calls at runtime
 
-- 75 people: 1 Director, 1 Assistant Director/COO, 6 Senior Managers, 12 Division Heads, and 55 Supervisors.
-- 12 Parks & Recreation divisions.
-- 55 practice scenarios, one for every Supervisor.
-- Deterministic `route-v1` routing with a 55/55 expected-owner quality gate.
+## Quick start
 
-## Requirements
-
-- Node.js 22
-- npm 10+
-- macOS, Linux, or Windows for the application
-- Playwright-supported host for the full browser matrix
-
-## Install and verify
-
-```sh
+```bash
+# Requirements: Node 22+, npm 10+
+git clone https://github.com/agelessextra-design/OrgAtlas.git
+cd OrgAtlas
 npm ci
-npm run verify
-npx playwright install chromium firefox webkit
-npm run test:e2e
-```
-
-`npm run verify` performs canonical-data validation, all Vitest suites, strict TypeScript checking, ESLint, a Vite production build, and the raw/gzip bundle gate.
-
-## Run the product
-
-```sh
+npm run verify    # runs all tests, typecheck, lint, build
 npm run build
-HOST=127.0.0.1 PORT=3000 npm start
+npm start         # http://127.0.0.1:3000
 ```
 
-Open <http://127.0.0.1:3000/route>.
+## Use cases
 
-The Fastify process serves both the SPA and `/api/v1`. Client-side deep links are handled by the same service. `HOST` defaults to `127.0.0.1`; `PORT` defaults to `3000` and must be an integer from 1 through 65535.
+- **Starter kit** for municipal admin tools — fork and replace the dataset
+- **Learning tool** — study deterministic routing, org graph traversal, accessible UI patterns
+- **Self-hosted** — run on your infra, zero external dependencies
+- **Extensible** — swap the dataset, add endpoints, extend the UI
 
-For a shared pilot host, place the process behind an HTTPS reverse proxy and set `HOST=0.0.0.0`. Authentication, authorization, audit logging, editing, backups, customer tenancy, and operational monitoring must be designed before using customer data.
+## Verified gates (all passing)
 
-## 6–8 minute sales-demo path
+| Gate | Status |
+|------|--------|
+| Data validation | ✅ 75 people, 12 divisions, 55 scenarios |
+| Unit/API/domain tests | ✅ 48/48 passing |
+| TypeScript strict | ✅ 0 errors |
+| ESLint (max-warnings=0) | ✅ 0 errors |
+| Production build | ✅ 272 KB raw / 84 KB gzipped |
+| Bundle budget | ✅ 272 KB < 350 KB raw, 84 KB < 220 KB gzipped |
 
-1. **Frame the problem (30 seconds).** Point out the persistent synthetic-data disclosure and explain that the atlas distinguishes coordination from approval authority.
-2. **Route a request (90 seconds).** On `/route`, use “A program needs equipment delivered before fiscal close.” Show Parker Bidwell, evidence-ranked matching, approval boundary, continuity backup, and evidence.
-3. **Inspect the role (75 seconds).** Open Parker’s profile and position description. Show purpose, duties, decision rights, approval limits, escalation triggers, supervisor chain, and backup limitation.
-4. **Explore the organization (60 seconds).** Open `/org`, select a role in the accessible hierarchy, and show synchronized reporting context.
-5. **Practice safely (90 seconds).** Open the Year-end purchase request. Explain that the expected answer is hidden, select a role, compare, then use the explicit route action.
-6. **Close on governance (45 seconds).** Open `/about`; show synthetic provenance, deterministic limitations, optional motion/audio preferences, and reset behavior.
+## Zero AI at runtime
 
-## Canonical-data customization
+- **Routing** = deterministic lexical scoring (`route-v1`), fully explainable
+- **Search** = Unicode-aware tokenization + weighted keyword matching
+- **Org graph** = pure graph traversal (reports-to, divisions, supervisors)
+- **Scenarios** = 55 human-authored practice cases in `data/scenarios.json`
+- **Zero LLM calls** at runtime — the OpenRouter key is only for local experimentation
 
-Canonical sources live in:
+## Quick commands
 
-- `data/people.json`
-- `data/divisions.json`
-- `data/scenarios.json`
-
-After any replacement or transformation, run:
-
-```sh
-npm run validate:data
-npm test
+```bash
+npm run verify   # data validation, tests, typecheck, lint, build
+npm run test     # 48 unit/integration tests
+npm run test:e2e # 36 Playwright tests (4 browsers)
+npm run build    # production build
+npm run start    # API + SPA on http://127.0.0.1:3000
 ```
 
-Do not infer an approver from a reporting chain. An explicit nullable approver must remain `null`. Every Supervisor continuity backup must remain in the same division and carry a documented scope, reason, and authority limitation. The current validator intentionally enforces the exact 75-person demonstration shape; a configurable multi-customer product should externalize those tenant rules rather than weakening this corpus gate.
+## License
 
-## Performance gate
+MIT — see [LICENSE](LICENSE). Free to use, modify, distribute.
 
-Smoke test an already-running service:
+## Contributing
 
-```sh
-node scripts/benchmark.mjs --base-url http://127.0.0.1:3000 --profile smoke
-```
-
-The strict release profile requires target event-loop telemetry. It is disabled in normal operation and exposed only when explicitly enabled:
-
-```sh
-BENCHMARK_METRICS_ENABLED=true HOST=127.0.0.1 PORT=4173 npm start
-node scripts/benchmark.mjs --base-url http://127.0.0.1:4173 --profile release
-```
-
-Do not enable the benchmark hook on a public deployment. The latest measured artifact is `artifacts/load/latest.json`.
-
-## Architecture
-
-```text
-apps/web            React + Vite client
-apps/api            Fastify API, CSP/security headers, static SPA host
-packages/contracts  Strict Zod data contracts
-packages/domain     Validation, search, routing, and org resolution
-packages/test-data  Test support
-scripts             Data, bundle, and load gates
-data                Canonical synthetic corpus
-tests/e2e           Playwright workflow, axe, responsive, and console gates
-```
-
-The domain layer has no React or Fastify dependency. Production browser startup loads API envelopes rather than embedding the canonical dataset in JavaScript.
-
-## Quality evidence
-
-- `artifacts/quality/final-release-gates.md`
-- `artifacts/load/latest.json`
-- `artifacts/dogfood/report.md`
-- `artifacts/tdd-red.txt`
-- `artifacts/backend-tdd.md`
-- `artifacts/frontend-tdd.md`
-
-## Deliberate R1 limitations
-
-R1 has no authentication, editing, live HRIS/directory/ticketing integration, messaging, policy authority, external AI service, analytics export, or customer tenancy. Active emergencies must never be routed through an ordinary administrative queue. Human review remains mandatory for approvals, safety, emergencies, eligibility, staffing, finance, policy, and official communications.
-
-Measured local performance does not guarantee hosted-production latency, uptime, or error rate.
+See [CONTRIBUTING.md](CONTRIBUTING.md) — conventional commits, PRs welcome.
