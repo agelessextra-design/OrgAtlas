@@ -6,6 +6,10 @@ OrgAtlas is a free, open-source municipal org chart and routing engine. It combi
 
 > **Free & open:** Every person, contact, request, policy boundary, and org record is synthetic. OrgAtlas is a free, open-source starter kit — not a live government system or commercial SaaS.
 
+**Live demonstration:** [orgatlas.cityaipolicy.org](https://orgatlas.cityaipolicy.org)
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the live architecture, API surface, operating workflow, validation baseline, and safety boundaries.
+
 ## What's included
 
 - **Deterministic routing** — plain-language requests route to responsible roles via a transparent, inspectable algorithm (`route-v1`), not AI
@@ -40,7 +44,7 @@ npm start         # http://127.0.0.1:3000
 | Gate | Status |
 |------|--------|
 | Data validation | ✅ 75 people, 12 divisions, 55 scenarios |
-| Unit/API/domain tests | ✅ 48/48 passing |
+| Unit/API/domain tests | ✅ 54/54 passing |
 | TypeScript strict | ✅ 0 errors |
 | ESLint (max-warnings=0) | ✅ 0 errors |
 | Production build | ✅ 272 KB raw / 84 KB gzipped |
@@ -58,11 +62,26 @@ npm start         # http://127.0.0.1:3000
 
 ```bash
 npm run verify   # data validation, tests, typecheck, lint, build
-npm run test     # 48 unit/integration tests
-npm run test:e2e # 36 Playwright tests (4 browsers)
+npm run test     # 54 unit/integration tests
+npm run test:e2e # 88 Playwright checks across desktop and mobile browser projects
 npm run build    # production build
 npm run start    # API + SPA on http://127.0.0.1:3000
 ```
+
+## Cloudflare Workers deployment
+
+OrgAtlas deploys as one Cloudflare Worker with static assets and the deterministic API on the same origin. The checked-in `wrangler.jsonc` binds the SPA assets, sends `/api/*` through the Worker, and attaches `orgatlas.cityaipolicy.org` as a custom domain.
+
+```bash
+npm ci
+npm run verify
+npm run deploy:check
+
+# Set CLOUDFLARE_API_TOKEN securely in your environment, then:
+npm run deploy:preview
+```
+
+The deployment token needs Workers Scripts edit access at the account level, plus DNS, Workers Routes, and Zone Settings edit access scoped to the intended zone. Never commit or paste the token into repository files.
 
 ## License
 

@@ -5,10 +5,11 @@ import { App } from './App.js';
 import { canonicalData } from './canonicalData.js';
 
 describe('application shell and routes', () => {
-  it('shows the Civic Canopy navigation and synthetic-data disclosure on every route', () => {
+  it('shows the OrgAtlas navigation and synthetic-data disclosure on every route', () => {
     render(<App data={canonicalData} initialEntries={['/routing']} />);
 
     expect(screen.getByRole('navigation', { name: /primary/i })).toBeInTheDocument();
+    expect(screen.getAllByText('OrgAtlas').length).toBeGreaterThan(0);
     expect(screen.getByText('Synthetic demo data')).toBeInTheDocument();
   });
 
